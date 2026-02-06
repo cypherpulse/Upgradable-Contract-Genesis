@@ -13,6 +13,9 @@ This project is dedicated to learning and building upgradable smart contracts on
 - [What are Upgradable Contracts?](#what-are-upgradable-contracts)
 - [Types of Upgradable Contracts](#types-of-upgradable-contracts)
 - [Proxy Methodologies](#proxy-methodologies)
+- [Learning Modules](#learning-modules)
+- [Examples Included](#examples-included)
+- [Study Resources](#study-resources)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Contributing](#contributing)
@@ -77,22 +80,97 @@ Key benefits:
 - Thoroughly test upgrade mechanisms
 - Consider using formal verification
 
+## Learning Modules
+
+This project is structured as a progressive learning path for understanding upgradable contracts:
+
+### Module 1: Proxy Fundamentals
+- **Delegatecall Mechanism**: Understanding how proxies execute logic in their own context
+- **Storage Layout**: Critical concepts for maintaining state compatibility
+- **Initialization Patterns**: Using `initializer` instead of constructors
+
+### Module 2: Basic Proxy Implementation
+- **SmallProxy.sol**: A minimal proxy contract demonstrating core concepts
+- **DelegateCallExample.sol**: Practical examples of delegatecall usage
+- **State Management**: How to handle contract state across upgrades
+
+### Module 3: OpenZeppelin Upgradeable Contracts
+- **Transparent Proxy Pattern**: Using `TransparentUpgradeableProxy`
+- **UUPS Pattern**: Implementing `UUPSUpgradeable` for gas efficiency
+- **Beacon Pattern**: Understanding shared implementation contracts
+
+### Module 4: Advanced Patterns
+- **Box Contract Example**: V1 to V2 upgrade demonstration
+- **Factory Patterns**: Creating multiple upgradeable instances
+- **Access Control**: Admin roles and upgrade permissions
+
+### Module 5: Security & Best Practices
+- **Common Vulnerabilities**: Avoiding upgrade-related security issues
+- **Testing Strategies**: Comprehensive testing for upgradeable contracts
+- **Audit Considerations**: What auditors look for in upgradeable systems
+
+## Examples Included
+
+### Core Examples
+- **SmallProxy.sol**: Minimal proxy implementation for learning delegatecall
+- **DelegateCallExample.sol**: Demonstrates delegatecall functionality and state management
+- **BoxV1.sol & BoxV2.sol**: Complete upgrade example showing version transitions
+
+### OpenZeppelin Integration
+- Integration with `openzeppelin-contracts-upgradeable`
+- Foundry upgrades plugin (`openzeppelin-foundry-upgrades`)
+- Deployment and verification scripts
+
+### Test Coverage
+- Unit tests for all contract functionality
+- Upgrade-specific test scenarios
+- Security-focused test cases
+
+## Study Resources
+
+### Documentation
+- [OpenZeppelin Upgrades Documentation](https://docs.openzeppelin.com/upgrades-plugins/)
+- [EIP-1967: Proxy Storage Slots](https://eips.ethereum.org/EIPS/eip-1967)
+- [EIP-1822: Universal Upgradeable Proxy Standard](https://eips.ethereum.org/EIPS/eip-1822)
+
+### Learning Paths
+1. **Beginner**: Start with SmallProxy.sol and DelegateCallExample.sol
+2. **Intermediate**: Study BoxV1/V2 upgrade pattern
+3. **Advanced**: Implement custom upgradeable contracts with security considerations
+
+### Key Concepts to Master
+- **Delegatecall vs Call**: Understanding execution contexts
+- **Storage Slots**: EIP-1967 standard for proxy storage
+- **Initialization Guards**: Preventing re-initialization attacks
+- **Upgrade Authorization**: Who can upgrade and when
+
+### Recommended Reading
+- "Mastering Ethereum" - Chapter on Upgradeable Contracts
+- OpenZeppelin blog posts on proxy patterns
+- Security audits of major upgradeable contract deployments
+
 ## Project Structure
 
 ```
 ├── src/
+│   ├── BoxV1.sol                    # Version 1 of upgradeable Box contract
+│   ├── BoxV2.sol                    # Version 2 with additional functionality
 │   └── sublesson/
-│       └── SmallProxy.sol          # Basic proxy implementation example
+│       ├── SmallProxy.sol           # Basic proxy implementation
+│       └── DelegateCallExample.sol  # Delegatecall demonstration
 ├── test/
-│   └── ...                         # Test files for contracts
+│   └── ...                          # Comprehensive test suites
 ├── script/
-│   └── ...                         # Deployment scripts
+│   └── ...                          # Deployment and upgrade scripts
 ├── lib/
-│   ├── forge-std/                  # Foundry standard library
-│   └── openzeppelin-contracts/     # OpenZeppelin contracts
-├── foundry.toml                    # Foundry configuration
-├── remappings.txt                  # Import remappings
-└── README.md                       # This file
+│   ├── forge-std/                   # Foundry standard library
+│   ├── openzeppelin-contracts/      # Standard OpenZeppelin contracts
+│   ├── openzeppelin-contracts-upgradeable/  # Upgradeable contract variants
+│   └── openzeppelin-foundry-upgrades/       # Foundry upgrade tools
+├── foundry.toml                     # Foundry configuration
+├── remappings.txt                   # Import remappings
+├── commit-upgradable-contracts.ps1  # Git commit automation script
+└── README.md                        # This comprehensive guide
 ```
 
 ## Getting Started
@@ -114,6 +192,12 @@ cd upgradable-contract-genesis
 ```bash
 forge install
 ```
+
+This will install:
+- `forge-std`: Foundry's standard testing library
+- `openzeppelin-contracts`: Standard OpenZeppelin contracts
+- `openzeppelin-contracts-upgradeable`: Upgradeable variants of OpenZeppelin contracts
+- `openzeppelin-foundry-upgrades`: Foundry-specific upgrade tools
 
 ### Build
 
@@ -152,6 +236,43 @@ Deploy using scripts in the `script/` directory:
 ```shell
 forge script script/YourScript.s.sol --rpc-url <your_rpc_url> --private-key <your_private_key>
 ```
+
+## How to Study This Project
+
+### Recommended Learning Order
+
+1. **Start with Fundamentals**:
+   - Read the theoretical sections above (What are Upgradable Contracts?, Types, Methodologies)
+   - Study `src/sublesson/SmallProxy.sol` - understand the basic proxy mechanism
+   - Examine `src/sublesson/DelegateCallExample.sol` - learn about delegatecall
+
+2. **Practice with Examples**:
+   - Analyze `src/BoxV1.sol` and `src/BoxV2.sol` - see a complete upgrade scenario
+   - Run the tests to understand expected behavior
+   - Try modifying the contracts and see how upgrades work
+
+3. **Deep Dive into OpenZeppelin**:
+   - Explore the upgradeable contracts in `lib/openzeppelin-contracts-upgradeable/`
+   - Study the Foundry upgrade tools in `lib/openzeppelin-foundry-upgrades/`
+   - Implement your own upgradeable contract using these libraries
+
+4. **Testing & Security**:
+   - Review the test files to understand testing patterns for upgradeable contracts
+   - Learn about common security pitfalls and how to avoid them
+
+### Study Tips
+
+- **Experiment**: Modify the example contracts and observe the results
+- **Test Thoroughly**: Always run tests after making changes
+- **Read the Code**: Each contract includes detailed comments explaining the concepts
+- **Build Incrementally**: Start simple and gradually add complexity
+
+### Questions to Ask While Studying
+
+- Why do we need proxies instead of direct upgrades?
+- What happens to contract state during upgrades?
+- How does delegatecall differ from regular calls?
+- What are the security implications of each pattern?
 
 ## Contributing
 
